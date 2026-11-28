@@ -1,0 +1,509 @@
+<!DOCTYPE html>
+<html lang="fr" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0b1226">
+<title>QUIZ MASTER BTS ATLAS</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700;800;900&family=DM+Sans:wght@400;500;600;700;800&family=Cairo:wght@400;600;700;800&display=swap');
+:root{--bg:#080b13;--bg2:#0e1422;--card:#111a2b;--card2:#162238;--line:#273750;--txt:#f3f6fb;--mut:#8d9bb1;--tq:#c7ff3d;--vi:#7778ff;--ok:#46d69b;--ko:#ff5e72;--r:20px;--gold:#ffbd59;--shadow:0 22px 60px rgba(0,0,0,.32)}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}html,body{margin:0;min-height:100%;background:var(--bg);color:var(--txt);font-family:'DM Sans','Cairo',system-ui,sans-serif}body{padding-top:env(safe-area-inset-top);background-image:radial-gradient(ellipse at 75% -10%,rgba(119,120,255,.18),transparent 38%),radial-gradient(ellipse at 5% 40%,rgba(199,255,61,.055),transparent 32%)}button,input,select,textarea{font:inherit}button{cursor:pointer}h1,h2,h3,p{margin-top:0}h2{font-size:clamp(1.5rem,3vw,2.15rem);letter-spacing:-.045em;font-weight:800}h3{font-size:1.12rem;letter-spacing:-.02em}.app-shell{min-height:100vh}.page{width:min(1220px,100%);margin:0 auto;padding:38px 42px 80px;min-height:100vh}.nav{position:fixed;z-index:40;inset:0 auto 0 0;width:238px;padding:30px 16px;background:rgba(10,15,25,.94);border-right:1px solid rgba(141,155,177,.16);display:flex;flex-direction:column;justify-content:flex-start;gap:8px;backdrop-filter:blur(18px)}.nav:before{content:'ATLAS / S7';display:block;color:var(--tq);font:800 1.15rem 'Barlow Condensed',sans-serif;letter-spacing:.15em;padding:8px 14px 34px}.nav button{border:0;background:transparent;color:#8190a8;border-radius:13px;padding:14px 16px;display:flex;flex-direction:row;align-items:center;gap:14px;text-align:left;font-size:.92rem;font-weight:700;transition:.2s}.nav button span{font-size:1.25rem;width:25px;text-align:center}.nav button:hover{background:#172237;color:#fff}.nav button.on{background:linear-gradient(100deg,rgba(199,255,61,.16),rgba(199,255,61,.045));color:var(--tq);box-shadow:inset 3px 0 var(--tq)}.nav button:last-child{margin-top:auto}.app-shell .page{margin-left:238px;width:calc(100% - 238px);max-width:none}.card{background:linear-gradient(145deg,rgba(22,34,56,.96),rgba(14,21,35,.98));border:1px solid rgba(141,155,177,.17);border-radius:var(--r);padding:22px;margin:16px 0;box-shadow:0 14px 35px rgba(0,0,0,.16)}.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;width:100%;border:0;border-radius:13px;padding:15px 20px;font-weight:900;font-size:.98rem;letter-spacing:.015em;color:#111807;background:var(--tq);box-shadow:0 8px 26px rgba(199,255,61,.18);transition:transform .18s,filter .18s}.btn:hover{filter:brightness(1.07);transform:translateY(-2px)}.btn:active{transform:scale(.98)}.btn.vi{color:#fff;background:linear-gradient(110deg,#6265ed,#898aff);box-shadow:0 8px 26px rgba(119,120,255,.2)}.btn.sm{width:auto;display:inline-flex;padding:9px 14px;font-size:.82rem}.btn.red{background:linear-gradient(110deg,#f04c65,#ff7881);color:white;box-shadow:none}.ghost{background:#111c2e;border:1px solid #33435d;color:#dbe5f5;border-radius:11px;padding:10px 14px;font-weight:700}.row{display:flex;gap:12px;align-items:center}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}.stat{background:linear-gradient(145deg,#15233a,#101a2b);border:1px solid rgba(141,155,177,.17);border-radius:17px;padding:18px;text-align:left;min-width:0}.stat b{display:block;font:800 2rem 'Barlow Condensed',sans-serif;color:var(--tq);letter-spacing:-.02em}.stat span{color:var(--mut);font-size:.78rem;font-weight:700;text-transform:uppercase;letter-spacing:.08em}.mut{color:var(--mut);font-size:.9rem}.bar{height:8px;background:#263247;border-radius:99px;overflow:hidden;margin:10px 0}.bar i{display:block;height:100%;background:linear-gradient(90deg,var(--tq),#79e5b5);border-radius:99px;transition:width .4s}.chips{display:flex;flex-wrap:wrap;gap:9px;margin:12px 0 20px}.chip{border:1px solid #34435a;background:#121d30;color:#cbd5e4;border-radius:10px;padding:10px 15px;font-weight:700}.chip.on{background:var(--tq);border-color:var(--tq);color:#10170a}.chip.lock{opacity:.45;cursor:not-allowed}.avatar{width:48px;height:48px;border-radius:15px;background:linear-gradient(145deg,var(--vi),#333b7c);display:flex;align-items:center;justify-content:center;font-weight:900;font-size:1.25rem;color:#fff;flex:none;border:1px solid rgba(255,255,255,.18)}.top{display:flex;justify-content:space-between;align-items:center;gap:8px}.timer{color:var(--gold);font-weight:900}.tag{font-size:.72rem;color:var(--tq);font-weight:900;letter-spacing:.12em;text-transform:uppercase}.qcard h3{font-size:clamp(1.25rem,3vw,1.8rem);line-height:1.5}.answers{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.ans{text-align:start;padding:18px;border-radius:14px;border:1px solid #35455f;background:#121e31;color:var(--txt);font-size:1rem;font-weight:700;min-height:68px;transition:.2s}.ans:not(:disabled):hover{border-color:var(--tq);background:#1b2b3c;transform:translateY(-2px)}.ans.ok{background:rgba(70,214,155,.14);border-color:var(--ok)}.ans.ko{background:rgba(255,94,114,.13);border-color:var(--ko)}.ans.dim{opacity:.42}.fb{border-radius:15px;padding:16px;margin:14px 0}.fb.ok{background:rgba(70,214,155,.1);border:1px solid var(--ok)}.fb.ko{background:rgba(255,94,114,.1);border:1px solid var(--ko)}.lb{display:flex;align-items:center;gap:12px;padding:13px 15px;border-radius:13px;background:#121e31;border:1px solid rgba(141,155,177,.13);margin:8px 0}.lb.me{border-color:var(--tq);background:rgba(199,255,61,.06)}.lb .rk{width:34px;text-align:center;font:800 1.15rem 'Barlow Condensed',sans-serif;color:var(--gold)}.lb .nm{flex:1;font-weight:700}.lb .pt{color:var(--tq);font-weight:900}.cat{cursor:pointer;transition:.2s}.cat:hover{transform:translateY(-2px);border-color:#7184a3}.cat.on{border-color:var(--tq);box-shadow:inset 0 0 0 1px rgba(199,255,61,.15)}.badge{display:inline-flex;align-items:center;gap:6px;background:#1c2b40;border:1px solid #3b4b63;border-radius:9px;padding:7px 11px;margin:4px;font-size:.85rem}.big{font-size:3rem}.center{text-align:center}.pop{animation:pop .6s ease}@keyframes pop{0%{transform:scale(.5);opacity:0}70%{transform:scale(1.08)}100%{transform:scale(1);opacity:1}}input,select,textarea{width:100%;padding:14px 15px;border-radius:12px;border:1px solid #34435a;background:#0c1422;color:var(--txt);font-size:1rem;margin:7px 0;outline:none}input:focus,select:focus,textarea:focus{border-color:var(--tq);box-shadow:0 0 0 3px rgba(199,255,61,.09)}.langs{display:flex;gap:7px;justify-content:center}.langs button{padding:8px 13px;border-radius:9px;border:1px solid #34435a;background:#111c2e;color:var(--txt);font-weight:800}.langs button.on{background:var(--tq);border-color:var(--tq);color:#10170a}.tabs{display:flex;gap:8px;margin:16px 0}.tabs button{flex:1;padding:12px;border-radius:11px;border:1px solid #34435a;background:#111c2e;color:#cbd5e4;font-weight:800}.tabs button.on{background:var(--tq);color:#10170a;border-color:var(--tq)}table{width:100%;border-collapse:collapse;font-size:.85rem}td,th{padding:12px 9px;border-bottom:1px solid #2c3b52;text-align:start}th{color:var(--tq);font-size:.72rem;text-transform:uppercase;letter-spacing:.08em}.scroll{overflow-x:auto}#toast{position:fixed;left:50%;bottom:28px;transform:translateX(-50%) translateY(20px);background:#17263a;border:1px solid var(--tq);color:var(--txt);padding:13px 20px;border-radius:13px;opacity:0;pointer-events:none;transition:all .3s;max-width:90%;z-index:70;text-align:center;box-shadow:var(--shadow)}#toast.show{opacity:1;transform:translateX(-50%) translateY(0)}#offline{display:none;position:fixed;top:0;left:0;right:0;background:#b45309;color:#fff;text-align:center;padding:6px;z-index:80;font-weight:700}
+/* Auth / landing */
+.hero{min-height:100vh;display:grid;grid-template-columns:1.1fr .9fr;align-items:center;gap:5vw;padding:7vh max(7vw,30px);text-align:left;position:relative;overflow:hidden}.hero:before{content:'S7';position:absolute;right:4vw;bottom:-.24em;font:900 min(47vw,620px)/.8 'Barlow Condensed',sans-serif;color:rgba(255,255,255,.025);pointer-events:none}.hero>svg{grid-column:2;grid-row:1;width:min(100%,440px);height:auto;justify-self:center;filter:drop-shadow(0 30px 70px rgba(119,120,255,.22))}.hero .logo{grid-column:1;grid-row:1;align-self:end;font:900 clamp(3.5rem,8vw,7.4rem)/.82 'Barlow Condensed',sans-serif;letter-spacing:-.035em;color:#f4f7fb;background:none;-webkit-text-fill-color:initial;text-align:left;max-width:720px}.hero .mut{grid-column:1;grid-row:1;align-self:end;margin-bottom:-68px;color:var(--tq);font-weight:800;letter-spacing:.13em;text-transform:uppercase;font-size:.75rem}.hero h2{grid-column:1;grid-row:1;align-self:end;margin-bottom:-145px;font-size:clamp(1.2rem,2vw,1.7rem);color:#aab6c8;font-weight:500;letter-spacing:-.02em}.hero .btn{grid-column:1;grid-row:1;align-self:end;margin-bottom:-220px;max-width:260px}.hero .langs{grid-column:1;grid-row:1;align-self:end;justify-self:start;margin-bottom:-285px}.hero svg circle:first-of-type{stroke:var(--tq)}.hero svg circle:nth-of-type(2){fill:#111d31;stroke:#3a4b66}.hero svg polygon:first-of-type{fill:var(--tq)}.hero svg polygon:nth-of-type(2){fill:var(--vi)}.hero svg circle:last-of-type{fill:#080b13}.page:has(.tabs) .logo{font:900 2.5rem 'Barlow Condensed',sans-serif;color:var(--tq);background:none;-webkit-text-fill-color:initial}.page:has(#email){max-width:560px;padding-top:8vh}.page:has(#email) .card{padding:30px}.page:has(#email) .tabs button{min-height:50px}.page:has(#email) .btn{margin-top:12px}.ai-shell{display:flex;flex-direction:column;gap:14px;min-height:65vh}.ai-head{display:flex;align-items:center;justify-content:space-between;gap:10px}.ai-status{font-size:.78rem;color:var(--ok);font-weight:800}.ai-messages{display:flex;flex-direction:column;gap:12px;max-height:58vh;overflow-y:auto;padding:18px;scroll-behavior:smooth}.ai-msg{max-width:85%;padding:14px 17px;border-radius:16px;line-height:1.7;white-space:pre-wrap;overflow-wrap:anywhere}.ai-msg.user{align-self:flex-end;background:#333d88;border:1px solid #6874d5}.ai-msg.assistant{align-self:flex-start;background:#17253a;border:1px solid #34445d}.ai-msg .ai-role{display:block;font-size:.7rem;color:#a7b5cb;margin-bottom:5px;font-weight:800}.ai-compose{position:sticky;bottom:20px;background:rgba(12,20,34,.96);border:1px solid #34435a;border-radius:16px;padding:9px;display:flex;gap:8px;align-items:flex-end;backdrop-filter:blur(10px)}.ai-compose textarea{flex:1;min-width:0;resize:vertical;min-height:48px;max-height:130px;margin:0}.ai-send{width:48px;height:48px;flex:none;border:0;border-radius:12px;background:var(--tq);color:#10170a;font-size:1.2rem;font-weight:900}.ai-send:disabled{opacity:.45}.ai-typing{color:var(--mut);font-size:.9rem;padding:6px 12px}.ai-context{border-color:var(--vi)}.ai-actions{display:flex;gap:8px;flex-wrap:wrap}.ai-actions button{flex:1}
+/* dashboard composition */
+.page:has(.stat)>.row:first-child{margin:4px 0 24px!important}.page:has(.stat)>.row:first-child h2{font-size:1.5rem}.page:has(.stat)>.card:first-of-type{border-color:rgba(199,255,61,.32);background:linear-gradient(115deg,#1d2d39,#121e30 70%);position:relative;overflow:hidden}.page:has(.stat)>.card:first-of-type:after{content:'LEVEL UP';position:absolute;right:22px;bottom:-13px;font:900 4.2rem 'Barlow Condensed',sans-serif;color:rgba(199,255,61,.055)}.page:has(.stat)>.grid:first-of-type{grid-template-columns:repeat(4,minmax(0,1fr));margin:16px 0}.page:has(.stat)>.grid:first-of-type .stat{min-height:112px}.page>h2{margin:4px 0 22px}.page>h3{margin-top:25px}.page:has(.qcard){max-width:900px}.page:has(.qcard) .qcard{padding:clamp(22px,5vw,44px);margin-top:25px;border-color:rgba(199,255,61,.22)}.page:has(.qcard) .bar{height:10px}.page:has(.qcard) .answers{margin:18px 0}.page:has(.qcard) .top{margin-bottom:18px}.page:has(.ai-shell){max-width:980px}.page:has(.lb)>h2{margin-bottom:24px}.page:has(.lb) .tabs{max-width:620px}.page:has(.scroll) .card{overflow:hidden}.page:has(.scroll) table{min-width:720px}
+@media(max-width:900px){.nav{width:76px;padding:22px 8px}.nav:before{font-size:.7rem;text-align:center;padding:8px 0 26px;letter-spacing:.08em}.nav button{justify-content:center;padding:13px 5px;font-size:0}.nav button span{font-size:1.35rem}.app-shell .page{margin-left:76px;width:calc(100% - 76px);padding:28px 24px 55px}.hero{padding:6vh 5vw;gap:2vw}.hero .logo{font-size:clamp(3rem,8vw,5rem)}.page:has(.stat)>.grid:first-of-type{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:620px){.nav{inset:auto 0 0;width:100%;height:auto;min-height:68px;padding:7px 5px calc(7px + env(safe-area-inset-bottom));border-right:0;border-top:1px solid rgba(141,155,177,.18);flex-direction:row;justify-content:space-around;gap:0;background:rgba(8,11,19,.94)}.nav:before{display:none}.nav button{flex:1;flex-direction:column;gap:3px;padding:6px 2px;font-size:.62rem;line-height:1.1}.nav button span{font-size:1.15rem;width:auto}.nav button.on{box-shadow:inset 0 2px var(--tq)}.nav button:last-child{margin-top:0}.app-shell .page{margin:0;width:100%;padding:23px 16px 105px}.page{padding:23px 16px 105px}.card{padding:17px;border-radius:17px;margin:12px 0}.grid{gap:10px}.stat{padding:14px}.stat b{font-size:1.65rem}.stat span{font-size:.68rem}.answers{grid-template-columns:1fr}.ans{min-height:58px;padding:15px}.hero{min-height:100svh;display:flex;flex-direction:column;align-items:flex-start;justify-content:center;text-align:left;padding:45px 25px;gap:18px}.hero:before{font-size:95vw;right:-12vw;bottom:-.08em}.hero>svg{order:0;width:130px;height:130px;align-self:flex-end;margin-bottom:4px}.hero .logo{order:1;font-size:4rem;line-height:.82}.hero .mut{order:2;margin:0;font-size:.68rem}.hero h2{order:3;margin:0;font-size:1.25rem}.hero .btn{order:4;margin:10px 0 0;max-width:100%;width:100%}.hero .langs{order:5;margin:0;align-self:flex-start}.page:has(#email){padding:7vh 18px 40px}.page:has(#email) .card{padding:22px}.page:has(.stat)>.grid:first-of-type{grid-template-columns:repeat(2,minmax(0,1fr))}.page:has(.stat)>.card:first-of-type:after{font-size:3rem}.ai-messages{max-height:48vh}.ai-msg{max-width:94%}.top{flex-wrap:wrap}.scroll{margin-inline:-5px}}
+
+@media(max-width:760px){.auth-layout{grid-template-columns:1fr!important;padding:7vh 20px!important;gap:22px!important}.auth-brand{text-align:center}.auth-brand>div:nth-child(2){font-size:3.4rem!important}.auth-brand p{margin:0 auto}.auth-brand>div:last-child{margin-top:15px!important}.home-columns{grid-template-columns:1fr!important}.welcome-banner{grid-template-columns:1fr!important}.welcome-banner>div:last-child{justify-self:start!important;display:flex;align-items:center;gap:12px;text-align:left!important}.welcome-banner>div:last-child>div:first-child{font-size:4rem!important}.dashboard-head{margin-bottom:18px!important}}
+</style>
+</head>
+<body>
+<div id="offline"></div>
+<div id="app"></div>
+<div id="toast"></div>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
+<script>
+/* ===== Configuration (clés PUBLIQUES uniquement) ===== */
+const SUPABASE_URL = 'https://ngwqncoiytzrpwrrcexe.supabase.co';
+const SUPABASE_KEY = 'sb_publishable_v81gJY4GD_pmZDw0ssh2cw_JGoFYfOj';
+const sb = supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
+
+/* ===== Traductions ===== */
+const T = {
+fr:{slogan:'Apprends, joue et deviens le meilleur !',start:'COMMENCER',login:'Connexion',signup:'Inscription',first:'Prénom',last:'Nom',email:'E-mail',pwd:'Mot de passe',pwd2:'Confirmer le mot de passe',forgot:'Mot de passe oublié ?',logout:'Déconnexion',home:'Accueil',quiz:'Quiz',rank:'Classement',ai:'AI',profile:'Profil',admin:'Admin',hello:'Bonjour',level:'Niveau',xp:'XP',quizzes:'Quiz réalisés',success:'Réussite',streak:'Série (jours)',startQuiz:'Commencer un quiz',weekly:'Question de la semaine',next:'Suivant',finish:'Terminer',correct:'Bonne réponse !',wrong:'Réponse incorrecte',explanation:'Explication',points:'points',moreAI:"Plus avec l'IA",again:'Recommencer',back:'Retour',m_rapide:'Quiz rapide · 5',m_classique:'Quiz classique · 10',m_avance:'Quiz avancé · 20',m_entrainement:'Entraînement',m_examen:'Examen chronométré',allCats:'Toutes les parties',allLvls:'Tous les niveaux',levels:'Niveaux',locked:'Verrouillé',general:'Général',weeklyP:'Hebdo',monthly:'Mensuel',history:'Historique',badges:'Badges',progress:'Progression',recent:'Dernières activités',none:'Aucune donnée pour le moment',loading:'Chargement…',soonAI:"L'assistant IA sera activé à l'étape suivante.",mismatch:'Les mots de passe ne correspondent pas',checkMail:'Compte créé ! Vérifiez votre e-mail pour le confirmer, puis connectez-vous.',resetSent:'E-mail de réinitialisation envoyé.',banned:'Ce compte est suspendu.',newPwd:'Nouveau mot de passe',save:'Enregistrer',questions:'questions',quit:'Quitter',score:'Score',bonus:'Bonus',levelUp:'Niveau supérieur !',newBadge:'Nouveau badge',noAccount:'Pas de compte ?',haveAccount:'Déjà inscrit ?',language:'Langue',students:'Étudiants',stats:'Statistiques',open:'Ouvrir',close:'Fermer',schedule:'Programmer',ban:'Bannir',unban:'Débannir',del:'Supprimer',confirmDel:'Supprimer définitivement ce compte ?',confirmBan:'Confirmer cette action ?',offline:'Connexion perdue',pickDate:'Choisissez une date',yourAnswer:'Votre réponse',pwdUpdated:'Mot de passe mis à jour.',fillAll:'Remplissez tous les champs',minPwd:'Mot de passe : 6 caractères minimum',reply:'Réponse enregistrée',enterEmail:'Entrez votre e-mail',admins:'Admin'},
+ar:{slogan:'تعلّم والعب وكن الأفضل!',start:'ابدأ',login:'تسجيل الدخول',signup:'إنشاء حساب',first:'الاسم الشخصي',last:'الاسم العائلي',email:'البريد الإلكتروني',pwd:'كلمة المرور',pwd2:'تأكيد كلمة المرور',forgot:'نسيت كلمة المرور؟',logout:'تسجيل الخروج',home:'الرئيسية',quiz:'الاختبار',rank:'الترتيب',ai:'AI',profile:'الملف',admin:'الإدارة',hello:'مرحباً',level:'المستوى',xp:'نقاط الخبرة',quizzes:'اختبارات منجزة',success:'نسبة النجاح',streak:'أيام متتالية',startQuiz:'ابدأ اختباراً',weekly:'سؤال الأسبوع',next:'التالي',finish:'إنهاء',correct:'إجابة صحيحة!',wrong:'إجابة خاطئة',explanation:'الشرح',points:'نقطة',moreAI:'المزيد مع AI',again:'إعادة',back:'رجوع',m_rapide:'اختبار سريع · 5',m_classique:'اختبار كلاسيكي · 10',m_avance:'اختبار متقدم · 20',m_entrainement:'تدريب',m_examen:'امتحان بمؤقّت',allCats:'كل الأجزاء',allLvls:'كل المستويات',levels:'المستويات',locked:'مقفل',general:'عام',weeklyP:'أسبوعي',monthly:'شهري',history:'السجل',badges:'الشارات',progress:'التقدم',recent:'آخر الأنشطة',none:'لا توجد بيانات بعد',loading:'جارٍ التحميل…',soonAI:'سيتم تفعيل المساعد الذكي في الخطوة التالية.',mismatch:'كلمتا المرور غير متطابقتين',checkMail:'تم إنشاء الحساب! تحقق من بريدك الإلكتروني لتأكيده ثم سجّل الدخول.',resetSent:'تم إرسال رسالة إعادة التعيين.',banned:'هذا الحساب موقوف.',newPwd:'كلمة مرور جديدة',save:'حفظ',questions:'سؤال',quit:'خروج',score:'النتيجة',bonus:'مكافأة',levelUp:'ارتقيت إلى مستوى أعلى!',newBadge:'شارة جديدة',noAccount:'ليس لديك حساب؟',haveAccount:'لديك حساب؟',language:'اللغة',students:'الطلاب',stats:'الإحصائيات',open:'فتح',close:'إغلاق',schedule:'برمجة',ban:'حظر',unban:'فك الحظر',del:'حذف',confirmDel:'حذف هذا الحساب نهائياً؟',confirmBan:'هل أنت متأكد؟',offline:'انقطع الاتصال',pickDate:'اختر تاريخاً',yourAnswer:'إجابتك',pwdUpdated:'تم تحديث كلمة المرور.',fillAll:'املأ جميع الحقول',minPwd:'كلمة المرور: 6 أحرف على الأقل',reply:'تم تسجيل الإجابة',enterEmail:'أدخل بريدك الإلكتروني',admins:'الإدارة'},
+es:{slogan:'¡Aprende, juega y sé el mejor!',start:'EMPEZAR',login:'Iniciar sesión',signup:'Registrarse',first:'Nombre',last:'Apellidos',email:'Correo electrónico',pwd:'Contraseña',pwd2:'Confirmar contraseña',forgot:'¿Olvidaste tu contraseña?',logout:'Cerrar sesión',home:'Inicio',quiz:'Quiz',rank:'Ranking',ai:'AI',profile:'Perfil',admin:'Admin',hello:'Hola',level:'Nivel',xp:'XP',quizzes:'Quiz realizados',success:'Acierto',streak:'Racha (días)',startQuiz:'Empezar un quiz',weekly:'Pregunta de la semana',next:'Siguiente',finish:'Terminar',correct:'¡Respuesta correcta!',wrong:'Respuesta incorrecta',explanation:'Explicación',points:'puntos',moreAI:'Más con la IA',again:'Repetir',back:'Volver',m_rapide:'Quiz rápido · 5',m_classique:'Quiz clásico · 10',m_avance:'Quiz avanzado · 20',m_entrainement:'Entrenamiento',m_examen:'Examen cronometrado',allCats:'Todas las partes',allLvls:'Todos los niveles',levels:'Niveles',locked:'Bloqueado',general:'General',weeklyP:'Semanal',monthly:'Mensual',history:'Historial',badges:'Insignias',progress:'Progreso',recent:'Últimas actividades',none:'Aún no hay datos',loading:'Cargando…',soonAI:'El asistente IA se activará en el siguiente paso.',mismatch:'Las contraseñas no coinciden',checkMail:'¡Cuenta creada! Revisa tu correo para confirmarla y luego inicia sesión.',resetSent:'Correo de restablecimiento enviado.',banned:'Esta cuenta está suspendida.',newPwd:'Nueva contraseña',save:'Guardar',questions:'preguntas',quit:'Salir',score:'Puntuación',bonus:'Bonus',levelUp:'¡Subiste de nivel!',newBadge:'Nueva insignia',noAccount:'¿No tienes cuenta?',haveAccount:'¿Ya tienes cuenta?',language:'Idioma',students:'Estudiantes',stats:'Estadísticas',open:'Abrir',close:'Cerrar',schedule:'Programar',ban:'Bloquear',unban:'Desbloquear',del:'Eliminar',confirmDel:'¿Eliminar definitivamente esta cuenta?',confirmBan:'¿Confirmar esta acción?',offline:'Conexión perdida',pickDate:'Elige una fecha',yourAnswer:'Tu respuesta',pwdUpdated:'Contraseña actualizada.',fillAll:'Rellena todos los campos',minPwd:'Contraseña: mínimo 6 caracteres',reply:'Respuesta registrada',enterEmail:'Introduce tu correo',admins:'Admin'}
+};
+
+/* ===== Etat ===== */
+const S = {
+  lang: localStorage.getItem('s7lang') || 'fr', view: 'welcome', authMode: 'login',
+  user: null, dash: null, cats: null, levels: null, weekly: null, top3: [],
+  sel: {mode: 'classique', cat: null, level: null},
+  quiz: null, idx: 0, answered: null, result: null, finishing: false, busy: false,
+  lb: {period: 'general', cat: null, rows: null}, hist: null, adm: null, admTab: 'stats', tm: null,
+  aiConversationId: null, aiMessages: [], aiBusy: false, aiError: null
+};
+
+/* ===== Utilitaires ===== */
+const $ = id => document.getElementById(id);
+const val = (id, raw) => { const v = ($(id) && $(id).value) || ''; return raw ? v : v.trim(); };
+const t = k => (T[S.lang] && T[S.lang][k]) || T.fr[k] || k;
+const L = o => o ? (o[S.lang] || o.fr || '') : '';
+function esc(s){ return String(s == null ? '' : s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])); }
+function toast(m){ const e = $('toast'); e.textContent = m; e.classList.add('show'); clearTimeout(toast.t); toast.t = setTimeout(() => e.classList.remove('show'), 3800); }
+function fmtDate(d){ if(!d) return ''; return new Date(d).toLocaleDateString(S.lang === 'ar' ? 'ar-MA' : S.lang === 'es' ? 'es-ES' : 'fr-FR'); }
+function applyLang(){ document.documentElement.lang = S.lang; document.documentElement.dir = S.lang === 'ar' ? 'rtl' : 'ltr'; }
+function isAdmin(){ return S.dash && S.dash.profile && S.dash.profile.role === 'admin'; }
+function langBar(){ return '<div class="langs">' + ['fr','ar','es'].map(l => `<button class="${S.lang===l?'on':''}" onclick="setLang('${l}')">${l.toUpperCase()}</button>`).join('') + '</div>'; }
+
+async function setLang(l){
+  S.lang = l; localStorage.setItem('s7lang', l); applyLang();
+  if(S.user){ await sb.from('s7_profiles').update({preferred_lang: l}).eq('id', S.user.id); }
+  render();
+}
+
+/* ===== Navigation ===== */
+function go(v){
+  if(v === 'ai' && S.view !== 'ai'){ S.aiCtx = null; S.aiConversationId = null; S.aiMessages = []; S.aiError = null; }
+  S.view = v; render();
+  if(v === 'quiz' && !S.cats) loadHome();
+  if(v === 'rank') loadRank();
+  if(v === 'profile') loadHist();
+  if(v === 'admin') loadAdmin();
+  window.scrollTo(0, 0);
+}
+function nav(){
+  const items = [['home','⌂',t('home')],['quiz','✳',t('quiz')],['rank','♜',t('rank')],['ai','✧',t('ai')],['profile','◉',t('profile')]];
+  if(isAdmin()) items.push(['admin','▣',t('admin')]);
+  return '<div class="nav">' + items.map(([v,i,l]) => `<button class="${S.view===v?'on':''}" onclick="go('${v}')"><span>${i}</span>${esc(l)}</button>`).join('') + '</div>';
+}
+
+/* ===== Rendu principal ===== */
+function render(){
+  const v = S.view; let html = '';
+  if(v === 'welcome') html = vWelcome();
+  else if(v === 'auth') html = vAuth();
+  else if(v === 'recovery') html = vRecovery();
+  else {
+    const body = v==='home'?vHome():v==='quiz'?vQuizSetup():v==='play'?vPlay():v==='result'?vResult():v==='rank'?vRank():v==='ai'?vAI():v==='profile'?vProfile():v==='admin'?vAdmin():'';
+    html = '<div class="app-shell"><div class="page">' + body + '</div>';
+    if(v !== 'play' && v !== 'result') html += nav();
+    html += '</div>';
+  }
+  $('app').innerHTML = html;
+}
+
+/* ===== Ecrans d'accueil et d'authentification ===== */
+function vWelcome(){
+  return `<div class="hero">
+  <svg width="420" height="420" viewBox="0 0 420 420" class="pop" aria-label="Atlas compass">
+    <defs><linearGradient id="atlasGlow" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#c7ff3d"/><stop offset="1" stop-color="#7778ff"/></linearGradient><filter id="blurGlow"><feGaussianBlur stdDeviation="13"/></filter></defs>
+    <circle cx="210" cy="210" r="174" fill="none" stroke="#31445f" stroke-width="1" stroke-dasharray="4 10"/><circle cx="210" cy="210" r="144" fill="#101a2b" stroke="#52627a" stroke-width="2"/><circle cx="210" cy="210" r="118" fill="none" stroke="#c7ff3d" stroke-opacity=".24" stroke-width="1"/>
+    <path d="M210 32 L232 186 L388 210 L232 234 L210 388 L188 234 L32 210 L188 186 Z" fill="url(#atlasGlow)" opacity=".12" filter="url(#blurGlow)"/>
+    <path d="M210 68 L232 188 L352 210 L232 232 L210 352 L188 232 L68 210 L188 188 Z" fill="url(#atlasGlow)"/><path d="M210 115 L220 200 L305 210 L220 220 L210 305 L200 220 L115 210 L200 200 Z" fill="#0a101b"/>
+    <circle cx="210" cy="210" r="13" fill="#c7ff3d"/><path d="M210 12v22 M210 386v22 M12 210h22 M386 210h22" stroke="#c7ff3d" stroke-width="3" stroke-linecap="round"/><text x="210" y="58" text-anchor="middle" fill="#c7ff3d" font-size="13" font-weight="800" letter-spacing="4">N</text>
+  </svg>
+  <div class="logo">QUIZ MASTER<br><span style="color:var(--tq)">BTS ATLAS</span></div>
+  <div class="mut">MODULE S7 · PATRIMOINE & GÉOGRAPHIE DU TOURISME</div>
+  <h2>${esc(t('slogan'))}<br><span style="color:#f4f6fb">Connaissance. Stratégie. Performance.</span></h2>
+  <button class="btn" onclick="S.authMode='login';go('auth')">${esc(t('start'))} <span aria-hidden="true">↗</span></button>
+  ${langBar()}</div>`;
+}
+function vAuth(){
+  const login = S.authMode === 'login';
+  return `<div class="auth-layout" style="min-height:100vh;display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:7vw;padding:6vh 8vw;max-width:1400px;margin:auto">
+  <div class="auth-brand" style="position:relative"><div class="tag">ATLAS / LEARNING ARENA</div><div style="font:900 clamp(3.5rem,7vw,7rem)/.82 'Barlow Condensed',sans-serif;letter-spacing:-.04em;margin:22px 0">QUIZ MASTER<br><span style="color:var(--tq)">BTS ATLAS</span></div><p style="color:var(--mut);font-size:1.1rem;max-width:430px;line-height:1.8">${esc(t('slogan'))}</p><div style="margin-top:36px;color:#64748b;font-size:.75rem;letter-spacing:.15em;font-weight:800">PATRIMOINE · TOURISME · CULTURE</div></div>
+  <div class="auth-form"><div class="row" style="justify-content:space-between;align-items:center"><div class="tag">${login?'MEMBER ACCESS':'JOIN THE ARENA'}</div>${langBar()}</div>
+  <div class="tabs"><button class="${login?'on':''}" onclick="S.authMode='login';render()">${esc(t('login'))}</button><button class="${!login?'on':''}" onclick="S.authMode='signup';render()">${esc(t('signup'))}</button></div>
+  <div class="card">
+  ${login ? '' : `<input id="fn" placeholder="${esc(t('first'))}" autocomplete="given-name"><input id="ln" placeholder="${esc(t('last'))}" autocomplete="family-name">`}
+  <input id="email" type="email" placeholder="${esc(t('email'))}" autocomplete="email">
+  <input id="pwd" type="password" placeholder="${esc(t('pwd'))}" autocomplete="${login?'current-password':'new-password'}">
+  ${login ? '' : `<input id="pwd2" type="password" placeholder="${esc(t('pwd2'))}" autocomplete="new-password">`}
+  <button class="btn" onclick="${login?'doLogin()':'doSignup()'}">${esc(login?t('login'):t('signup'))} <span>↗</span></button>
+  ${login ? `<p class="center" style="margin:18px 0 0"><a href="#" style="color:var(--tq)" onclick="doForgot();return false">${esc(t('forgot'))}</a></p>` : ''}
+  </div>
+  <div class="center mut" style="margin:14px">${esc(login?t('noAccount'):t('haveAccount'))} <a href="#" style="color:var(--tq)" onclick="S.authMode='${login?'signup':'login'}';render();return false">${esc(login?t('signup'):t('login'))}</a></div></div></div>`;
+}
+function vRecovery(){
+  return `<div class="page" style="padding-top:60px"><div class="card"><h3>${esc(t('newPwd'))}</h3>
+  <input id="np" type="password" placeholder="${esc(t('newPwd'))}" autocomplete="new-password">
+  <button class="btn" onclick="doNewPwd()">${esc(t('save'))}</button></div></div>`;
+}
+
+async function doLogin(){
+  const email = val('email'), password = val('pwd', true);
+  if(!email || !password){ toast(t('fillAll')); return; }
+  if(S.busy) return; S.busy = true;
+  const {data, error} = await sb.auth.signInWithPassword({email, password});
+  S.busy = false;
+  if(error){ toast(error.message); return; }
+  await enter(data.user);
+}
+async function doSignup(){
+  const first_name = val('fn'), last_name = val('ln'), email = val('email'), password = val('pwd', true), p2 = val('pwd2', true);
+  if(!first_name || !last_name || !email || !password){ toast(t('fillAll')); return; }
+  if(password.length < 6){ toast(t('minPwd')); return; }
+  if(password !== p2){ toast(t('mismatch')); return; }
+  if(S.busy) return; S.busy = true;
+  const {data, error} = await sb.auth.signUp({email, password, options: {data: {first_name, last_name}}});
+  S.busy = false;
+  if(error){ toast(error.message); return; }
+  if(data.session){ await enter(data.user); }
+  else { toast(t('checkMail')); S.authMode = 'login'; render(); }
+}
+async function doForgot(){
+  const email = val('email');
+  if(!email){ toast(t('enterEmail')); return; }
+  const {error} = await sb.auth.resetPasswordForEmail(email, {redirectTo: location.href.split('#')[0]});
+  toast(error ? error.message : t('resetSent'));
+}
+async function doNewPwd(){
+  const p = val('np', true);
+  if(p.length < 6){ toast(t('minPwd')); return; }
+  const {error} = await sb.auth.updateUser({password: p});
+  if(error){ toast(error.message); return; }
+  toast(t('pwdUpdated')); history.replaceState(null, '', location.pathname);
+  const {data} = await sb.auth.getSession();
+  if(data.session) await enter(data.session.user); else go('auth');
+}
+async function logout(){
+  clearInterval(S.tm);
+  await sb.auth.signOut();
+  Object.assign(S, {user: null, dash: null, cats: null, levels: null, weekly: null, top3: [], quiz: null, result: null, hist: null, adm: null, lb: {period: 'general', cat: null, rows: null}});
+  go('welcome');
+}
+
+async function loadDash(){
+  const {data} = await sb.rpc('s7_my_dashboard');
+  S.dash = data || null;
+}
+async function enter(user){
+  S.user = user;
+  await loadDash();
+  if(!S.dash){ await sb.auth.signOut(); S.user = null; toast(t('banned')); go('welcome'); return; }
+  if(S.dash.profile.preferred_lang && S.dash.profile.preferred_lang !== S.lang){ S.lang = S.dash.profile.preferred_lang; localStorage.setItem('s7lang', S.lang); applyLang(); }
+  S.view = 'home'; render(); loadHome();
+}
+
+async function loadHome(){
+  const [c, l, w, top] = await Promise.all([
+    sb.rpc('s7_categories_overview'), sb.rpc('s7_list_levels'), sb.rpc('s7_get_weekly_question'),
+    sb.rpc('s7_leaderboard', {p_period: 'general', p_category: null, p_limit: 3})
+  ]);
+  S.cats = c.data || []; S.levels = l.data || []; S.weekly = w.data || null; S.top3 = top.data || [];
+  if(S.view === 'home' || S.view === 'quiz') render();
+}
+
+/* ===== Accueil ===== */
+function vHome(){
+  const d = S.dash, p = d.profile, into = p.xp % 200;
+  return `<div class="dashboard-head" style="display:flex;justify-content:space-between;align-items:center;gap:18px;margin-bottom:28px;flex-wrap:wrap">
+    <div><div class="tag">YOUR LEARNING ARENA / 2026</div><h2 style="margin:8px 0 3px">${esc(t('hello'))}, ${esc(p.first_name)} <span style="color:var(--tq)">✦</span></h2><div class="mut">Module S7 · Patrimoine et Géographie du Tourisme</div></div>
+    <div class="row"><div class="avatar">${esc((p.first_name||'?').charAt(0).toUpperCase())}</div><div><b>${esc(p.first_name)} ${esc(p.last_name)}</b><div class="mut">${esc(t('level'))} ${p.level}</div></div></div>
+  </div>
+  <section class="welcome-banner" style="display:grid;grid-template-columns:1.3fr .7fr;gap:20px;align-items:center;padding:clamp(22px,4vw,38px);border:1px solid rgba(199,255,61,.28);border-radius:22px;background:radial-gradient(circle at 90% 50%,rgba(119,120,255,.22),transparent 35%),linear-gradient(110deg,#1b2b39,#111c2e);position:relative;overflow:hidden">
+    <div><div class="tag">THE NEXT LEVEL STARTS HERE</div><h2 style="font-size:clamp(1.8rem,4vw,3rem);line-height:1.02;margin:13px 0">MAKE EVERY<br><span style="color:var(--tq)">ANSWER COUNT.</span></h2><p class="mut" style="max-width:440px;line-height:1.7">${esc(t('slogan'))}</p><button class="btn" style="max-width:230px;margin-top:12px" onclick="go('quiz')">${esc(t('startQuiz'))} <span>↗</span></button></div>
+    <div style="justify-self:center;text-align:center"><div style="font:900 clamp(4.5rem,9vw,7.5rem)/.85 'Barlow Condensed',sans-serif;color:var(--tq)">${p.level}</div><div class="tag" style="margin:8px 0 15px">CURRENT LEVEL</div><div style="width:min(190px,40vw);height:8px;background:#344258;border-radius:20px;overflow:hidden"><div style="width:${into/2}%;height:100%;background:var(--tq)"></div></div><div class="mut" style="margin-top:8px">${into} / 200 ${esc(t('xp'))}</div></div>
+  </section>
+  <div class="grid" style="grid-template-columns:repeat(4,minmax(0,1fr));margin:18px 0"><div class="stat"><b>${p.xp}</b><span>${esc(t('xp'))}</span></div><div class="stat"><b>${d.quizzes_done}</b><span>${esc(t('quizzes'))}</span></div><div class="stat"><b>${d.success_rate}%</b><span>${esc(t('success'))}</span></div><div class="stat"><b>🔥 ${p.streak_days}</b><span>${esc(t('streak'))}</span></div></div>
+  <div class="home-columns" style="display:grid;grid-template-columns:minmax(0,1.2fr) minmax(280px,.8fr);gap:18px;align-items:start">
+    <div><div class="section-heading" style="display:flex;justify-content:space-between;align-items:center"><h3>⚡ ${esc(t('weekly'))}</h3><span class="tag">WEEKLY CHALLENGE</span></div>${vWeekly()}
+    <div class="card"><div class="row" style="justify-content:space-between"><h3>🏆 ${esc(t('rank'))}</h3><button class="ghost" onclick="go('rank')">View all ↗</button></div>${S.top3.length ? S.top3.map(r => lbRow(r)).join('') : `<div class="mut">${esc(t('none'))}</div>`}</div></div>
+    <div class="card activity-card"><div class="tag">YOUR JOURNEY</div><h3 style="margin:8px 0 18px">${esc(t('recent'))}</h3>${d.recent && d.recent.length ? d.recent.map(r => `<div class="row" style="justify-content:space-between;padding:13px 0;border-bottom:1px solid var(--line);flex-wrap:wrap"><span style="font-weight:700">${esc(t('m_'+r.mode))}</span><span class="mut">${r.correct}/${r.total}</span><span class="pt" style="color:var(--tq);font-weight:900">+${r.xp_earned} XP</span><span class="mut">${fmtDate(r.finished_at)}</span></div>`).join('') : `<div class="mut">${esc(t('none'))}</div>`}</div>
+  </div>`;
+}
+function vWeekly(){
+  const w = S.weekly; if(!w) return '';
+  const r = w.result;
+  return `<div class="card" style="border-color:var(--vi)"><div class="tag" style="color:var(--vi)">⭐ ${esc(t('weekly'))} · +${w.xp_bonus} ${esc(t('xp'))}</div>
+  <h3>${esc(L(w.question))}</h3><div class="answers">${w.answers.map((a, i) => {
+    let c = 'ans';
+    if(r){ if(i === r.correct_index) c += ' ok'; else if(i === r.chosen_index) c += ' ko'; else c += ' dim'; }
+    return `<button class="${c}" ${r ? 'disabled' : `onclick="answerWeekly(${i})"`}>${esc(L(a))}</button>`;
+  }).join('')}</div>
+  ${r ? `<div class="fb ${r.is_correct?'ok':'ko'}"><b>${esc(r.is_correct?t('correct'):t('wrong'))}</b> +${r.xp_earned} ${esc(t('points'))}<p>${esc(L(r.explanation))}</p></div>` : ''}</div>`;
+}
+async function answerWeekly(i){
+  if(S.busy) return; S.busy = true;
+  const {error} = await sb.rpc('s7_answer_weekly', {p_weekly_id: S.weekly.id, p_index: i});
+  S.busy = false;
+  if(error){ toast(error.message); return; }
+  await loadDash(); await loadHome();
+}
+function lbRow(r){
+  const me = S.user && r.user_id === S.user.id;
+  const medal = r.rank_pos === 1 ? '🥇' : r.rank_pos === 2 ? '🥈' : r.rank_pos === 3 ? '🥉' : r.rank_pos;
+  return `<div class="lb ${me?'me':''}"><div class="rk">${medal}</div><div class="nm">${esc(r.display_name)}</div><div class="pt">${r.points}</div></div>`;
+}
+
+/* ===== Quiz : choix ===== */
+function vQuizSetup(){
+  if(!S.cats || !S.levels) return `<h2>${esc(t('quiz'))}</h2><div class="mut">${esc(t('loading'))}</div>`;
+  const modes = ['rapide','classique','avance','entrainement','examen'];
+  return `<h2>${esc(t('quiz'))}</h2>
+  <div class="chips">${modes.map(m => `<button class="chip ${S.sel.mode===m?'on':''}" onclick="S.sel.mode='${m}';render()">${esc(t('m_'+m))}</button>`).join('')}</div>
+  <h3>${esc(t('levels'))}</h3>
+  <div class="chips"><button class="chip ${S.sel.level===null?'on':''}" onclick="S.sel.level=null;render()">${esc(t('allLvls'))}</button>
+  ${S.levels.map(l => l.is_available
+    ? `<button class="chip ${S.sel.level===l.id?'on':''}" onclick="S.sel.level=${l.id};render()">${esc(l.name)} · ${l.question_count}</button>`
+    : `<button class="chip lock" onclick="toast('${esc(t('locked'))}${l.opens_at ? ' · ' + fmtDate(l.opens_at) : ''}')">🔒 ${esc(l.name)}</button>`).join('')}</div>
+  <h3>${esc(t('allCats'))}</h3>
+  <div class="card cat ${S.sel.cat===null?'on':''}" onclick="S.sel.cat=null;render()"><b>🎯 ${esc(t('allCats'))}</b></div>
+  ${S.cats.map(c => {
+    const pct = c.question_count ? Math.min(100, Math.round(c.correct / c.question_count * 100)) : 0;
+    return `<div class="card cat ${S.sel.cat===c.id?'on':''}" onclick="S.sel.cat='${c.id}';render()">
+    <div class="row"><div class="big" style="font-size:2rem">${esc(c.icon)}</div><div style="flex:1"><b>${esc(c.id)} · ${esc(L(c.title))}</b><div class="mut">${esc(L(c.description))}</div></div></div>
+    <div class="row" style="justify-content:space-between"><span class="mut">${c.question_count} ${esc(t('questions'))}</span><span class="mut">${c.correct}/${c.answered}</span></div>
+    <div class="bar"><i style="width:${pct}%"></i></div></div>`;
+  }).join('')}
+  <button class="btn" onclick="startQuiz()">${esc(t('startQuiz'))}</button>`;
+}
+
+async function startQuiz(){
+  if(S.busy) return; S.busy = true;
+  const {data, error} = await sb.rpc('s7_start_quiz', {p_mode: S.sel.mode, p_category: S.sel.cat, p_level_id: S.sel.level});
+  S.busy = false;
+  if(error){ toast(error.message); return; }
+  S.quiz = data; S.idx = 0; S.answered = null; S.result = null; S.finishing = false;
+  clearInterval(S.tm);
+  if(data.time_limit_seconds) startTimer(data.time_limit_seconds);
+  go('play');
+}
+function startTimer(sec){
+  S.deadline = Date.now() + sec * 1000;
+  S.tm = setInterval(() => {
+    const left = Math.max(0, Math.round((S.deadline - Date.now()) / 1000));
+    const e = $('timer'); if(e) e.textContent = '⏱ ' + Math.floor(left / 60) + ':' + String(left % 60).padStart(2, '0');
+    if(left <= 0){ clearInterval(S.tm); finishQuiz(); }
+  }, 500);
+}
+
+/* ===== Quiz : jeu ===== */
+function vPlay(){
+  const Q = S.quiz, q = Q.questions[S.idx], a = S.answered;
+  const pct = Math.round((S.idx + (a ? 1 : 0)) / Q.total * 100);
+  const last = S.idx + 1 >= Q.total;
+  return `<div class="top"><button class="ghost" onclick="quitQuiz()">✕ ${esc(t('quit'))}</button><b>${S.idx+1}/${Q.total}</b>${Q.time_limit_seconds ? '<span id="timer" class="timer"></span>' : '<span></span>'}</div>
+  <div class="bar"><i style="width:${pct}%"></i></div>
+  <div class="card qcard"><span class="tag">${esc(q.category_id)} · ${esc(q.difficulty)}</span><h3>${esc(L(q.question))}</h3></div>
+  <div class="answers">${q.answers.map(an => {
+    let c = 'ans';
+    if(a){ if(an.id === a.correct_answer_id) c += ' ok'; else if(an.id === a.chosen) c += ' ko'; else c += ' dim'; }
+    return `<button class="${c}" ${a ? 'disabled' : `onclick="pick('${an.id}')"`}>${esc(L(an.text))}</button>`;
+  }).join('')}</div>
+  ${a ? `<div class="fb ${a.is_correct?'ok':'ko'} pop"><b>${a.is_correct?'✅ '+esc(t('correct')):'❌ '+esc(t('wrong'))}</b> · +${a.xp_earned} ${esc(t('points'))}
+  <p><b>${esc(t('explanation'))} :</b> ${esc(L(a.explanation))}</p></div>
+  <button class="btn vi" onclick="goAI()">✨ ${esc(t('moreAI'))}</button>
+  <button class="btn" style="margin-top:10px" onclick="${last?'finishQuiz()':'nextQ()'}">${esc(last?t('finish'):t('next'))}</button>` : ''}`;
+}
+async function pick(aid){
+  if(S.answered || S.busy) return; S.busy = true;
+  const q = S.quiz.questions[S.idx];
+  const {data, error} = await sb.rpc('s7_submit_answer', {p_quiz_id: S.quiz.quiz_id, p_question_id: q.id, p_answer_id: aid});
+  S.busy = false;
+  if(error){ toast(error.message); return; }
+  S.answered = Object.assign({chosen: aid}, data); render();
+}
+function nextQ(){ S.idx++; S.answered = null; render(); window.scrollTo(0, 0); }
+async function quitQuiz(){ if(confirm(t('confirmBan'))) await finishQuiz(); }
+async function finishQuiz(){
+  if(S.finishing || !S.quiz) return; S.finishing = true; clearInterval(S.tm);
+  const {data, error} = await sb.rpc('s7_finish_quiz', {p_quiz_id: S.quiz.quiz_id});
+  if(error){ S.finishing = false; toast(error.message); return; }
+  S.result = data; S.view = 'result'; render();
+  await loadDash(); S.cats = null; loadHome(); S.hist = null;
+}
+function goAI(){
+  const q = S.quiz.questions[S.idx];
+  S.aiCtx = {quiz_id: S.quiz.quiz_id, question_id: q.id, lang: S.lang};
+  S.aiConversationId=null; S.aiMessages=[]; S.aiError=null; try{localStorage.removeItem(aiStoreKey());}catch(e){} S.view='ai'; render();
+  const prompt={fr:'Explique-moi cette question et ma réponse.',ar:'اشرح لي هذا السؤال وإجابتي.',es:'Explícame esta pregunta y mi respuesta.'};
+  sendAI(prompt[S.lang] || prompt.fr);
+}
+function backToQuiz(){ S.view = 'play'; render(); }
+
+function vResult(){
+  const r = S.result;
+  return `<div class="center" style="padding-top:30px"><div class="big pop">${r.success_rate >= 80 ? '🏆' : r.success_rate >= 50 ? '👏' : '💪'}</div>
+  <h2>${esc(t('score'))} : ${r.correct}/${r.total}</h2><div class="mut">${r.success_rate}%</div></div>
+  <div class="grid"><div class="stat"><b>+${r.xp_earned}</b><span>${esc(t('xp'))}</span></div><div class="stat"><b>${r.bonus}</b><span>${esc(t('bonus'))}</span></div>
+  <div class="stat"><b>${r.level}</b><span>${esc(t('level'))}</span></div><div class="stat"><b>🔥 ${r.streak_days}</b><span>${esc(t('streak'))}</span></div></div>
+  ${r.leveled_up ? `<div class="card center pop" style="border-color:var(--tq)"><div class="big">🎉</div><h3>${esc(t('levelUp'))}</h3></div>` : ''}
+  ${(r.new_achievements || []).map(a => `<div class="card center pop" style="border-color:var(--vi)"><div class="big">${esc(a.icon)}</div><b>${esc(t('newBadge'))} : ${esc(a.name)}</b></div>`).join('')}
+  <button class="btn" style="margin-top:12px" onclick="startQuiz()">${esc(t('again'))}</button>
+  <button class="btn vi" style="margin-top:10px" onclick="go('home')">${esc(t('home'))}</button>`;
+}
+
+/* ===== Assistant IA : conversation avec Supabase Edge Function ===== */
+function aiText(key){
+  const words = {
+    fr:{welcome:"Bonjour ! Je suis ton assistant pédagogique pour le module S7. Pose-moi tes questions sur le patrimoine et la géographie du tourisme.",placeholder:"Écris ta question…",send:"Envoyer",newChat:"Nouvelle conversation",thinking:"L’assistant réfléchit…",error:"Une erreur est survenue. Réessaie.",empty:"Écris d’abord un message.",you:"Vous",assistant:"Assistant",context:"Question du quiz",back:"Retour au quiz",limit:"La réponse est trop longue ou indisponible."},
+    ar:{welcome:"مرحباً! أنا مساعدك الدراسي في وحدة S7. اسألني عن التراث وجغرافية السياحة وتاريخ المغرب والسياحة.",placeholder:"اكتب سؤالك هنا…",send:"إرسال",newChat:"محادثة جديدة",thinking:"المساعد يفكر…",error:"حدث خطأ. حاول مرة أخرى.",empty:"اكتب رسالة أولاً.",you:"أنت",assistant:"المساعد",context:"سؤال من الاختبار",back:"العودة إلى الاختبار",limit:"الإجابة غير متاحة حالياً."},
+    es:{welcome:"¡Hola! Soy tu asistente pedagógico del módulo S7. Pregúntame sobre patrimonio y geografía del turismo.",placeholder:"Escribe tu pregunta…",send:"Enviar",newChat:"Nueva conversación",thinking:"El asistente está pensando…",error:"Se produjo un error. Inténtalo de nuevo.",empty:"Escribe un mensaje primero.",you:"Tú",assistant:"Asistente",context:"Pregunta del quiz",back:"Volver al quiz",limit:"La respuesta no está disponible."}
+  };
+  return (words[S.lang] || words.fr)[key];
+}
+function aiStoreKey(){ return 's7_ai_chat_' + (S.user && S.user.id ? S.user.id : 'guest'); }
+function saveAIChat(){
+  try{ localStorage.setItem(aiStoreKey(), JSON.stringify({conversation_id:S.aiConversationId,messages:S.aiMessages.slice(-40)})); }catch(e){ console.warn('AI local save failed',e); }
+}
+function loadAIChat(){
+  if(S.aiMessages.length) return;
+  try{ const saved=JSON.parse(localStorage.getItem(aiStoreKey()) || 'null'); if(saved && Array.isArray(saved.messages)){ S.aiConversationId=saved.conversation_id || null; S.aiMessages=saved.messages; } }catch(e){ console.warn('AI local load failed',e); }
+}
+function newAIChat(){
+  S.aiConversationId=null; S.aiMessages=[]; S.aiError=null; S.aiCtx=null;
+  try{ localStorage.removeItem(aiStoreKey()); }catch(e){}
+  render();
+}
+function aiScrollBottom(){ const box=$('aiMessages'); if(box) box.scrollTop=box.scrollHeight; }
+function vAI(){
+  loadAIChat();
+  const c=S.aiCtx, q=S.quiz && S.quiz.questions[S.idx];
+  const inQuiz=!!(c && S.quiz && q && q.id===c.question_id && S.result===null);
+  if(!S.aiMessages.length) S.aiMessages.push({role:'assistant',content:aiText('welcome')});
+  const msgs=S.aiMessages.map(m=>`<div class="ai-msg ${m.role==='user'?'user':'assistant'}"><span class="ai-role">${m.role==='user'?esc(aiText('you')):esc(aiText('assistant'))}</span>${esc(m.content)}</div>`).join('');
+  return `<div class="ai-shell">
+    <div class="ai-head"><h2>✨ AI Assistant</h2><span class="ai-status">● ${S.aiBusy?esc(aiText('thinking')):'Ready'}</span></div>
+    ${inQuiz?`<div class="card ai-context"><span class="tag">${esc(aiText('context'))} · ${esc(q.category_id)}</span><p><b>${esc(L(q.question))}</b></p>${S.answered?`<p class="mut">${esc(t('yourAnswer'))}: ${esc(L((q.answers.find(x=>x.id===S.answered.chosen)||{}).text))}</p>`:''}</div>`:''}
+    <div class="ai-actions"><button class="ghost" onclick="newAIChat()">＋ ${esc(aiText('newChat'))}</button>${inQuiz?`<button class="ghost" onclick="backToQuiz()">‹ ${esc(aiText('back'))}</button>`:''}</div>
+    <div class="card ai-messages" id="aiMessages">${msgs}${S.aiBusy?`<div class="ai-typing">${esc(aiText('thinking'))}</div>`:''}</div>
+    ${S.aiError?`<div class="fb ko">${esc(S.aiError)}</div>`:''}
+    <form class="ai-compose" onsubmit="event.preventDefault();sendAIFromInput()">
+      <textarea id="aiInput" rows="1" maxlength="2000" placeholder="${esc(aiText('placeholder'))}" ${S.aiBusy?'disabled':''}></textarea>
+      <button class="ai-send" type="submit" aria-label="${esc(aiText('send'))}" ${S.aiBusy?'disabled':''}>➤</button>
+    </form>
+  </div>`;
+}
+async function sendAIFromInput(){ const el=$('aiInput'); if(!el) return; const message=el.value.trim(); if(!message){toast(aiText('empty'));return;} await sendAI(message); }
+async function sendAI(message){
+  message=String(message||'').trim().slice(0,2000); if(!message || S.aiBusy) return;
+  if(!S.user){toast(t('login'));return;}
+  S.aiMessages.push({role:'user',content:message}); S.aiBusy=true; S.aiError=null; saveAIChat(); render(); aiScrollBottom();
+  const body={message,lang:S.lang};
+  if(S.aiConversationId) body.conversation_id=S.aiConversationId;
+  if(S.aiCtx && S.aiCtx.quiz_id && S.aiCtx.question_id){body.quiz_id=S.aiCtx.quiz_id;body.question_id=S.aiCtx.question_id;}
+  try{
+    const {data,error}=await sb.functions.invoke('ai-chat',{body});
+    if(error) throw error;
+    if(!data || !data.reply) throw new Error((data && data.error) || aiText('error'));
+    S.aiConversationId=data.conversation_id || S.aiConversationId;
+    S.aiMessages.push({role:'assistant',content:data.reply});
+    S.aiCtx=null;
+  }catch(e){
+    console.error('ai-chat:',e);
+    let msg=(e && e.message) ? e.message : aiText('error');
+    if(e && e.context && typeof e.context.json==='function'){
+      try{const detail=await e.context.json(); if(detail && detail.error) msg=detail.error;}catch(_){ }
+    }
+    S.aiError=msg || aiText('error');
+  }finally{ S.aiBusy=false; saveAIChat(); if(S.view==='ai'){render();aiScrollBottom();} }
+}
+
+/* ===== Classement ===== */
+async function loadRank(){
+  S.lb.rows = null; render();
+  const {data, error} = await sb.rpc('s7_leaderboard', {p_period: S.lb.period, p_category: S.lb.cat, p_limit: 50});
+  if(error) toast(error.message);
+  S.lb.rows = data || []; if(S.view === 'rank') render();
+}
+function vRank(){
+  const per = [['general', t('general')], ['weekly', t('weeklyP')], ['monthly', t('monthly')]];
+  const cats = [[null, t('allCats')], ['S7.11', 'S7.11'], ['S7.12', 'S7.12'], ['S7.13', 'S7.13']];
+  return `<h2>🏆 ${esc(t('rank'))}</h2>
+  <div class="tabs">${per.map(([k, l]) => `<button class="${S.lb.period===k?'on':''}" onclick="S.lb.period='${k}';loadRank()">${esc(l)}</button>`).join('')}</div>
+  <div class="chips">${cats.map(([k, l]) => `<button class="chip ${S.lb.cat===k?'on':''}" onclick="S.lb.cat=${k===null?'null':`'${k}'`};loadRank()">${esc(l)}</button>`).join('')}</div>
+  ${S.lb.rows === null ? `<div class="mut">${esc(t('loading'))}</div>` : S.lb.rows.length ? S.lb.rows.map(lbRow).join('') : `<div class="mut">${esc(t('none'))}</div>`}`;
+}
+
+/* ===== Profil ===== */
+async function loadHist(){
+  const {data} = await sb.from('s7_quiz_results').select('id,mode,total,correct,xp_earned,finished_at').eq('status', 'completed').order('finished_at', {ascending: false}).limit(20);
+  S.hist = data || []; if(S.view === 'profile') render();
+  if(!S.cats) loadHome();
+}
+function vProfile(){
+  const d = S.dash, p = d.profile;
+  return `<div class="center" style="margin-top:10px"><div class="avatar" style="margin:0 auto;width:80px;height:80px;font-size:2rem">${esc((p.first_name||'?').charAt(0).toUpperCase())}</div>
+  <h2>${esc(p.first_name)} ${esc(p.last_name)}</h2><div class="mut">${esc(S.user.email)}</div></div>
+  <div class="grid"><div class="stat"><b>${p.level}</b><span>${esc(t('level'))}</span></div><div class="stat"><b>${p.xp}</b><span>${esc(t('xp'))}</span></div>
+  <div class="stat"><b>${d.quizzes_done}</b><span>${esc(t('quizzes'))}</span></div><div class="stat"><b>${d.success_rate}%</b><span>${esc(t('success'))}</span></div></div>
+  <div class="card"><h3>${esc(t('badges'))}</h3>${d.badges && d.badges.length ? d.badges.map(b => `<span class="badge">${esc(b.icon)} ${esc(b.name)}</span>`).join('') : `<div class="mut">${esc(t('none'))}</div>`}</div>
+  <div class="card"><h3>${esc(t('progress'))}</h3>${S.cats ? S.cats.map(c => {
+    const pct = c.answered ? Math.round(c.correct / c.answered * 100) : 0;
+    return `<div><div class="row" style="justify-content:space-between"><span>${esc(c.icon)} ${esc(c.id)}</span><span class="mut">${c.correct}/${c.answered}</span></div><div class="bar"><i style="width:${pct}%"></i></div></div>`;
+  }).join('') : `<div class="mut">${esc(t('loading'))}</div>`}</div>
+  <div class="card"><h3>${esc(t('history'))}</h3>${S.hist === null ? `<div class="mut">${esc(t('loading'))}</div>` : S.hist.length ? S.hist.map(r => `<div class="row" style="justify-content:space-between;padding:6px 0;border-bottom:1px solid var(--line)"><span>${esc(t('m_'+r.mode))}</span><span>${r.correct}/${r.total}</span><span style="color:var(--tq)">+${r.xp_earned}</span><span class="mut">${fmtDate(r.finished_at)}</span></div>`).join('') : `<div class="mut">${esc(t('none'))}</div>`}</div>
+  <div class="card"><h3>${esc(t('language'))}</h3>${langBar()}</div>
+  <button class="btn red" onclick="logout()">${esc(t('logout'))}</button>`;
+}
+
+/* ===== Administration (les actions sont vérifiées côté serveur) ===== */
+async function loadAdmin(){
+  S.adm = null; render();
+  const [st, su, lv] = await Promise.all([sb.rpc('s7_admin_stats'), sb.rpc('s7_admin_list_students'), sb.rpc('s7_list_levels')]);
+  S.adm = {stats: st.data, students: su.data || [], levels: lv.data || [], err: (st.error || su.error || {}).message};
+  if(S.view === 'admin') render();
+}
+function vAdmin(){
+  const a = S.adm;
+  if(!a) return `<h2>🛡️ ${esc(t('admin'))}</h2><div class="mut">${esc(t('loading'))}</div>`;
+  if(a.err) return `<h2>🛡️ ${esc(t('admin'))}</h2><div class="card">${esc(a.err)}</div>`;
+  const s = a.stats || {};
+  return `<h2>🛡️ ${esc(t('admin'))}</h2>
+  <div class="grid"><div class="stat"><b>${s.students}</b><span>${esc(t('students'))}</span></div><div class="stat"><b>${s.quizzes_completed}</b><span>${esc(t('quizzes'))}</span></div>
+  <div class="stat"><b>${s.success_rate}%</b><span>${esc(t('success'))}</span></div><div class="stat"><b>${s.questions}</b><span>${esc(t('questions'))}</span></div></div>
+  <div class="card"><h3>${esc(t('levels'))}</h3>${a.levels.map(l => `<div style="padding:8px 0;border-bottom:1px solid var(--line)">
+    <div class="row" style="justify-content:space-between"><b>${l.is_available ? '🔓' : '🔒'} ${esc(l.name)}</b><span class="mut">${l.question_count} ${esc(t('questions'))}${l.opens_at ? ' · ' + fmtDate(l.opens_at) : ''}</span></div>
+    <div class="row" style="flex-wrap:wrap;margin-top:6px"><button class="btn sm" onclick="setLevel(${l.id},true)">${esc(t('open'))}</button><button class="btn sm red" onclick="setLevel(${l.id},false)">${esc(t('close'))}</button>
+    <input id="lv${l.id}" type="datetime-local" style="width:auto;flex:1;margin:0"><button class="btn sm vi" onclick="schedLevel(${l.id})">${esc(t('schedule'))}</button></div></div>`).join('')}</div>
+  <div class="card"><h3>${esc(t('students'))}</h3><div class="scroll"><table><tr><th>${esc(t('first'))}</th><th>${esc(t('email'))}</th><th>${esc(t('xp'))}</th><th>${esc(t('quizzes'))}</th><th>%</th><th></th></tr>
+  ${a.students.map(u => `<tr><td>${esc(u.first_name)} ${esc(u.last_name)}${u.is_banned ? ' 🚫' : ''}</td><td>${esc(u.email)}</td><td>${u.xp}</td><td>${u.quizzes_done}</td><td>${u.success_rate}</td>
+  <td style="white-space:nowrap"><button class="btn sm ${u.is_banned?'':'red'}" onclick="banUser('${u.id}',${!u.is_banned})">${esc(u.is_banned?t('unban'):t('ban'))}</button> <button class="btn sm red" onclick="delUser('${u.id}')">${esc(t('del'))}</button></td></tr>`).join('')}</table></div></div>`;
+}
+async function setLevel(id, open, when){
+  const {error} = await sb.rpc('s7_admin_set_level', {p_level_id: id, p_is_open: open, p_opens_at: when || null, p_closes_at: null});
+  if(error){ toast(error.message); return; }
+  toast(t('reply')); S.cats = null; await loadAdmin();
+}
+function schedLevel(id){
+  const v = $('lv' + id).value;
+  if(!v){ toast(t('pickDate')); return; }
+  setLevel(id, true, new Date(v).toISOString());
+}
+async function banUser(id, ban){
+  if(!confirm(t('confirmBan'))) return;
+  const {error} = await sb.rpc('s7_admin_set_ban', {p_user: id, p_ban: ban});
+  if(error){ toast(error.message); return; }
+  await loadAdmin();
+}
+async function delUser(id){
+  if(!confirm(t('confirmDel'))) return;
+  const {error} = await sb.rpc('s7_admin_delete_user', {p_user: id});
+  if(error){ toast(error.message); return; }
+  await loadAdmin();
+}
+
+/* ===== Démarrage ===== */
+window.addEventListener('offline', () => { const o = $('offline'); o.textContent = t('offline'); o.style.display = 'block'; });
+window.addEventListener('online', () => { $('offline').style.display = 'none'; });
+window.addEventListener('error', e => console.error(e.error || e.message));
+window.addEventListener('unhandledrejection', e => { console.error(e.reason); toast('Erreur : ' + ((e.reason && e.reason.message) || e.reason)); });
+
+async function boot(){
+  applyLang();
+  if(location.hash.indexOf('type=recovery') > -1){ S.view = 'recovery'; render(); return; }
+  const {data} = await sb.auth.getSession();
+  if(data.session) await enter(data.session.user); else render();
+}
+boot();
+</script>
+</body>
+</html>
